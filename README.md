@@ -1,4 +1,4 @@
-# Independent Reproducibility Analysis – CASE 1
+[Results NORTHBRIDGE THRESHOLD IHC_TRT_03.csv](https://github.com/user-attachments/files/36818397/Results.NORTHBRIDGE.THRESHOLD.IHC_TRT_03.csv)# Independent Reproducibility Analysis – CASE 1
 ## 1. Introduction : 
 Le Groupe 2 s'occupe du CASE 1 : « La crise de la reproductibilité » 
 Ce cas porte sur la reproductibilité des résultats scientifiques dans une étude sur le cancer colorectal (CCR). 
@@ -11,6 +11,8 @@ Tout ce travail se fait dans une démarche de science ouverte : appliquer les pr
 
 ### 2.1 Immunohistochimie (IHC)
 #### 2.1.1 La méthode et les paramètres :
+<img width="277" height="304" alt="Threshold settings" src="https://github.com/user-attachments/assets/d27f286a-c2ee-4a1b-b592-e15928719828" />
+
 Après déconvolution de couleur (vecteur H-DAB), on a gardé uniquement le canal 2 (le DAB marron). On a ensuite appliqué un seuil de 0 à 90, puis mesuré la fraction de surface (Area Fraction avec Limit to Threshold).
 Le seuil 0-90 a été choisi sur l’image IHC_POS_01 parce que le marquage marron était le plus clair avec ce seuim et on l’a appliqué exactement pareil sur les 9 images pour que les conditions restent comparables.
 #### 2.1.2 Rôle des contrôles :
@@ -21,6 +23,9 @@ La valeur dab_area_pct indique le pourcentage de la surface de l’image qui est
 Pour pouvoir comparer correctement les conditions, il faut utiliser les mêmes paramètres et type de mesure, même déconvolution, même seuil 0-90.
 #### 2.1.4 Comparaison avec Northbridge (seuil 0-75) :
 Notre résultat de fiji avec le seuil de Northbridge (11.651%) est proche de leur valeur (11,8809 %)
+[Uploading Result ,%Area,MinThr,MaxThr
+1,11.651,0,75
+s NORTHBRIDGE THRESHOLD IHC_TRT_03.csv…]()
 
 | Analysis | Threshold | DAB% area |
 | --- | --- | --- |
@@ -31,6 +36,8 @@ Notre résultat de fiji avec le seuil de Northbridge (11.651%) est proche de leu
 Avec notre seuil initial (0–90), la surface positive était de 15,618 %, contre 11,651 % avec le seuil de 0–75. 
 Cette diminution montre que le choix du seuil influence directement la quantification du marquage DAB : le seuil plus élvé permet de détecter une surface positive plus important et le seuil faible reduit la surface mesurée 
 ### 2.2 Immunofluorescence : 
+<img width="288" height="453" alt="Set Measurements MEAN_RED" src="https://github.com/user-attachments/assets/8b50970d-25fc-43ff-9b3f-1690c0632db7" />
+
 On a séparé les canaux et mesuré la moyenne d’intensité (Mean gray value) uniquement sur le canal rouge (signal EpCAM) sur l’image entière.
 #### 2.2.1 Comparaison avec les laboratoires
 | Condition | nos mesure | Westhaven | Northbridge |
@@ -43,10 +50,13 @@ Notre laboratoire et Westhaven : Les résultats sont identiques, puisque les deu
 Northbridge : Les résultats sont différents par ce que la binarisation appliquée avec un seuil de 50. Cette méthode elle transforme les pixels en deux valeurs (0 ou 255), ce qui modifie la quantification du signal.
 La méthode sans binarisation permet de conserver les intensités originales du signal EpCAM, tandis que la binarisation permet de sélectionner uniquement les pixels dépassant un certain seuil. Les deux méthodes ne mesurent donc pas exactement la même chose, ce qui explique les différences entre les résultats.
 ### 2.3 Comptage vivant/mort
+<img width="254" height="306" alt="Analyze particles" src="https://github.com/user-attachments/assets/75e5f530-a039-4811-becf-ac2732aecdd9" />
+
 On a séparé les canaux de fluorescence (vert = vivant, rouge = mort) et on a enlevé le bleu.
 Ensuite on a fait un seuil sur chaque canal. Comme le fond était blanc, on a inverser l’image binaire, sinon Fiji comptait le fond au lieu des cellules. Puis on a utilisé Analyze Particles pour compter.
 ### 2.3.1Limites de la méthode :
 les trop petits bouts de cellules sont parfois comptés comme des objets à part, les cellules qui se touchent sont comptées comme une seule.
+
 ### 2.4 Analyse des données avec Python : 
 Le notebook analysis_starter.ipynb countien 
 contrôle et nettoyage des données des mesures des laboratoires (`measurements_raw.csv`, 34 lignes)
