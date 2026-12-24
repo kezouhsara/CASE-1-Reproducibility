@@ -1,9 +1,32 @@
 # Independent Reproducibility Analysis – CASE 1
 ## 1. Introduction
 ### 2.1 Immunohistochimie (IHC)
-#### 2.1.1 La méthode et les paramètres retenus : 
-### 2.2 Immunofluorescence
-### 2.3 Live/Dead counting
+#### 2.1.1 La méthode et les paramètres :
+Après déconvolution de couleur (vecteur H-DAB), on a gardé uniquement le canal 2 (le DAB marron). On a ensuite appliqué un seuil de 0 à 90, puis mesuré la fraction de surface (Area Fraction avec Limit to Threshold).
+Le seuil 0-90 a été choisi sur l’image IHC_POS_01 parce que le marquage marron était le plus clair avec ce seuim et on l’a appliqué exactement pareil sur les 9 images pour que les conditions restent comparables.
+#### 2.1.2 Rôle des contrôles :
+Les IHC_NEG (sans anticorps primaire/ sans traitement) servent à vérifier qu’il n’y a pas de bruit de fond ou de signal non spécifique.
+Les IHC_POS (non traités) permettent de confirmer que le marquage anti-EpCAM fonctionne bien et de voir le niveau normal d’expression avant traitement.
+#### 2.1.3 Signification des mesures :
+La valeur dab_area_pct indique le pourcentage de la surface de l’image qui est positive pour EpCAM.
+Pour pouvoir comparer correctement les conditions, il faut utiliser les mêmes paramètres et type de mesure, même déconvolution, même seuil 0-90.
+#### 2.1.4 Comparaison avec Northbridge (seuil 0-75) : 
+### 2.2 Immunofluorescence : 
+On a séparé les canaux et mesuré la moyenne d’intensité (Mean gray value) uniquement sur le canal rouge (signal EpCAM) sur l’image entière.
+#### 2.2.1 Comparaison avec les laboratoires
+| Condition | nos mesure | Westhaven | Northbridge |
+| --- | --- | --- | --- |
+| IF_NEG | 1.578 | 1.5784 | 0.0000 |
+| IF_POS | 64.045 | 64.0450 | 135.5730 |
+| IF_TRT | 28.813 | 28.8132 | 42.1931 |
+
+### 2.3 Comptage vivant/mort
+On a séparé les canaux de fluorescence (vert = vivant, rouge = mort) et on a enlevé le bleu.
+Ensuite on a fait un seuil sur chaque canal. Comme le fond était blanc, on a inverser l’image binaire, sinon Fiji comptait le fond au lieu des cellules. Puis on a utilisé Analyze Particles pour compter.
+### 2.3.1Limites de la méthode :
+les trop petits bouts de cellules sont parfois comptés comme des objets à part, les cellules qui se touchent sont comptées comme une seule.
+
+
 ### 2.4 Python analysis
 ## 3. FAIR evaluation and data quality
 ## 4. Results and comparison
