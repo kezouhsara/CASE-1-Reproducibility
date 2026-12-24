@@ -1,5 +1,14 @@
 # Independent Reproducibility Analysis – CASE 1
-## 1. Introduction
+## 1. Introduction : 
+Le Groupe 2 s'occupe du CASE 1 : « La crise de la reproductibilité » 
+Ce cas porte sur la reproductibilité des résultats scientifiques dans une étude sur le cancer colorectal (CCR). 
+L'étude se concentre sur le marqueur EpCAM et utilise des images d'immunohistochimie (IHC), d'immunofluorescence (IF)et des tests de viabilité cellulaire.
+
+## Objectif :
+Faire une expertise indépendante des résultats présentés par deux laboratoires, Northbridge et Westhaven. Ils ont analysé les mêmes images mais sont arrivés à des conclusions différentes. On doit donc refaire nos propres mesures, évaluer la qualité des données et identifier les causes possibles des diferences méthodologiques entre leurs résultats
+
+Tout ce travail se fait dans une démarche de science ouverte : appliquer les principes FAIR et garantir la transparence, la traçabilité et la reproductibilité de nos analyses
+
 ### 2.1 Immunohistochimie (IHC)
 #### 2.1.1 La méthode et les paramètres :
 Après déconvolution de couleur (vecteur H-DAB), on a gardé uniquement le canal 2 (le DAB marron). On a ensuite appliqué un seuil de 0 à 90, puis mesuré la fraction de surface (Area Fraction avec Limit to Threshold).
