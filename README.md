@@ -22,6 +22,8 @@ Les IHC_POS (non traités) permettent de confirmer que le marquage anti-EpCAM fo
 La valeur dab_area_pct indique le pourcentage de la surface de l’image qui est positive pour EpCAM.
 Pour pouvoir comparer correctement les conditions, il faut utiliser les mêmes paramètres et type de mesure, même déconvolution, même seuil 0-90.
 #### 2.1.4 Comparaison avec Northbridge (seuil 0-75) :
+results/Results NORTHBRIDGE THRESHOLD IHC_TRT_03.csv
+
 Notre résultat de fiji avec le seuil de Northbridge (11.651%) est proche de leur valeur (11,8809 %)
 
 | Analysis | Threshold | DAB% area |
