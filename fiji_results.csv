@@ -1,0 +1,17 @@
+image,condition,metric,value
+IHC_NEG_01.tif,Negative,dab_area_pct,0
+IHC_NEG_02.tif,Negative,dab_area_pct,0
+IHC_NEG_03.tif,Negative,dab_area_pct,0
+IHC_POS_01.tif,Positive,dab_area_pct,44.554
+IHC_POS_02.tif,Positive,dab_area_pct,45.229
+IHC_POS_03.tif,Positive,dab_area_pct,42.393
+IHC_TRT_01.tif,Treated,dab_area_pct,11.729
+IHC_TRT_02.tif,Treated,dab_area_pct,12.171
+IHC_TRT_03.tif,Treated,dab_area_pct,15.618
+IF_NEG_01.tif,Negative,mean_red,1.578
+IF_POS_01.tif,Positive,mean_red,64.045
+IF_TRT_01.tif,Treated,mean_red,28.813
+VIAB_AFTER.tif,After,live_count,81
+VIAB_AFTER.tif,After,dead_count,45
+VIAB_BEFORE.tif,Before,live_count,119
+VIAB_BEFORE.tif,Before,dead_count,81
