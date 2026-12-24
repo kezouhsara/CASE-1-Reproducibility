@@ -10,7 +10,15 @@ Les IHC_POS (non traités) permettent de confirmer que le marquage anti-EpCAM fo
 #### 2.1.3 Signification des mesures :
 La valeur dab_area_pct indique le pourcentage de la surface de l’image qui est positive pour EpCAM.
 Pour pouvoir comparer correctement les conditions, il faut utiliser les mêmes paramètres et type de mesure, même déconvolution, même seuil 0-90.
-#### 2.1.4 Comparaison avec Northbridge (seuil 0-75) : 
+#### 2.1.4 Comparaison avec Northbridge (seuil 0-75) :
+Notre résultat de fiji avec le seuil de Northbridge (11.651%) est proche de leur valeur (11,8809 %)
+| Analysis |  | Threshold | DAB% area |
+| --- | --- | --- |
+| Our study | 0–90 | 15.618% |
+| NORTHBRIDGE REANALYSIS | 0-75 | 11.651% |
+| NORTHBRIDGE | 0-75 | 11.8809% |
+Avec notre seuil initial (0–90), la surface positive était de 15,618 %, contre 11,651 % avec le seuil de 0–75. 
+Cette diminution montre que le choix du seuil influence directement la quantification du marquage DAB : le seuil plus élvé permet de détecter une surface positive plus important et le seuil faible reduit la surface mesurée 
 ### 2.2 Immunofluorescence : 
 On a séparé les canaux et mesuré la moyenne d’intensité (Mean gray value) uniquement sur le canal rouge (signal EpCAM) sur l’image entière.
 #### 2.2.1 Comparaison avec les laboratoires
@@ -19,7 +27,9 @@ On a séparé les canaux et mesuré la moyenne d’intensité (Mean gray value) 
 | IF_NEG | 1.578 | 1.5784 | 0.0000 |
 | IF_POS | 64.045 | 64.0450 | 135.5730 |
 | IF_TRT | 28.813 | 28.8132 | 42.1931 |
-
+Notre laboratoire et Westhaven : Les résultats sont identiques, puisque les deux laboratoires utilisent la même méthode, sans binarisation. Les mesures sont donc comparables.
+Northbridge : Les résultats sont différents par ce que la binarisation appliquée avec un seuil de 50. Cette méthode elle transforme les pixels en deux valeurs (0 ou 255), ce qui modifie la quantification du signal.
+La méthode sans binarisation permet de conserver les intensités originales du signal EpCAM, tandis que la binarisation permet de sélectionner uniquement les pixels dépassant un certain seuil. Les deux méthodes ne mesurent donc pas exactement la même chose, ce qui explique les différences entre les résultats.
 ### 2.3 Comptage vivant/mort
 On a séparé les canaux de fluorescence (vert = vivant, rouge = mort) et on a enlevé le bleu.
 Ensuite on a fait un seuil sur chaque canal. Comme le fond était blanc, on a inverser l’image binaire, sinon Fiji comptait le fond au lieu des cellules. Puis on a utilisé Analyze Particles pour compter.
