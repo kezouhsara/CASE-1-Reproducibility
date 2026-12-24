@@ -1,4 +1,4 @@
-[Results NORTHBRIDGE THRESHOLD IHC_TRT_03.csv](https://github.com/user-attachments/files/36818397/Results.NORTHBRIDGE.THRESHOLD.IHC_TRT_03.csv)# Independent Reproducibility Analysis – CASE 1
+# Independent Reproducibility Analysis – CASE 1
 ## 1. Introduction : 
 Le Groupe 2 s'occupe du CASE 1 : « La crise de la reproductibilité » 
 Ce cas porte sur la reproductibilité des résultats scientifiques dans une étude sur le cancer colorectal (CCR). 
@@ -23,9 +23,6 @@ La valeur dab_area_pct indique le pourcentage de la surface de l’image qui est
 Pour pouvoir comparer correctement les conditions, il faut utiliser les mêmes paramètres et type de mesure, même déconvolution, même seuil 0-90.
 #### 2.1.4 Comparaison avec Northbridge (seuil 0-75) :
 Notre résultat de fiji avec le seuil de Northbridge (11.651%) est proche de leur valeur (11,8809 %)
-[Uploading Result ,%Area,MinThr,MaxThr
-1,11.651,0,75
-s NORTHBRIDGE THRESHOLD IHC_TRT_03.csv…]()
 
 | Analysis | Threshold | DAB% area |
 | --- | --- | --- |
