@@ -99,8 +99,8 @@ Fichiers : [données nettoyées](results/measurements_clean.csv), [données comp
 ### 3.2 Les conséquences de cette étape 
 La valeur de 140 % modifié la conclusion : la moyenne « Treated » de Westhaven serait de 65,87 % supérieure au contrôle positif (55,51 %). Après le nettoyage elle est de 28,80 %, mais repose sur deux images seulement
 
-## 4. Results and comparison
-### 4.1 IHC
+## 4. Results and comparison 
+### 4.1 [IHC](<results/ihc_summary.csv>)
 | Équipe | Positive | Treated | Variation |
 |---|---|---|---|
 | Independent | 44,06 % (n=3) | 13,17 % (n=3) | −70 % |
@@ -109,7 +109,7 @@ La valeur de 140 % modifié la conclusion : la moyenne « Treated » de Westhave
 
 Le marquage diminue après traitement dans les trois séries mais le pourcentage de la diminution varie entre les groupes
 
-### 4.2 Immunofluorescence
+### 4.2 [Immunofluorescence](<results/if_results.csv>)
 | Équipe | Negative | Positive | Treated | Variation |
 |---|---|---|---|---|
 | Independent | 1,58 | 64,05 | 28,81 | −55 % |
