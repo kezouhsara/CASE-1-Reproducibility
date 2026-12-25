@@ -1,4 +1,11 @@
 # Independent Reproducibility Analysis – CASE 1
+## Répartition des tâches du projet
+| Partie / Tâches | Matricule |
+|---|---|
+| Étude par logiciel Fiji  ; les analyses et interprétation des résultats Fiji (logiciel + rapport) ; chargement du projet sur GitHub | 23233166460 |
+| Étude des résultats par Python ; interprétation des résultats Python (rapport) | 23233171669 |
+| Limites de l'étude — partie Fiji (rapport) | 23233162021 |
+| Introduction, objectifs et limites de l'étude — partie Python (rapport) | 232331527610 |
 ## 1. Introduction : 
 Le Groupe 2 s'occupe du CASE 1 : « La crise de la reproductibilité » 
 Ce cas porte sur la reproductibilité des résultats scientifiques dans une étude sur le cancer colorectal (CCR). 
@@ -11,20 +18,25 @@ Tout ce travail se fait dans une démarche de science ouverte : appliquer les pr
 
 ### 2.1 Immunohistochimie (IHC)
 #### 2.1.1 La méthode et les paramètres :
-<img width="277" height="304" alt="Threshold settings" src="https://github.com/user-attachments/assets/d27f286a-c2ee-4a1b-b592-e15928719828" />
+[Le seuil 0-90](<results/Threshold settings.png>) a été choisi sur l’image IHC_POS_01 parce que le marquage marron était le plus clair avec ce seuil et on l’a appliqué exactement pareil sur les 9 images pour que les conditions restent comparables
 
-Après déconvolution de couleur (vecteur H-DAB), on a gardé uniquement le canal 2 (le DAB marron). On a ensuite appliqué un seuil de 0 à 90, puis mesuré la fraction de surface (Area Fraction avec Limit to Threshold).
-Le seuil 0-90 a été choisi sur l’image IHC_POS_01 parce que le marquage marron était le plus clair avec ce seuim et on l’a appliqué exactement pareil sur les 9 images pour que les conditions restent comparables.
+Après déconvolution de couleur (vecteur H-DAB), on a gardé uniquement [le canal 2](<results/DECONVOLUTION POS.png>) (le DAB marron) . On a ensuite appliqué [un seuil de 0 à 90](<results/THRESHOLD POSITIVE.png>) puis mesuré la fraction de surface ([Area Fraction avec Limit to Threshold](<results/Measurments IHC.png>)) on applique sur toutes les images : [les résultats](<results/ihc_results.csv>)
+
 #### 2.1.2 Rôle des contrôles :
-Les IHC_NEG (sans anticorps primaire/ sans traitement) servent à vérifier qu’il n’y a pas de bruit de fond ou de signal non spécifique.
+Les IHC_NEG (sans Ep-CAM / sans traitement) servent à vérifier qu’il n’y a pas de bruit de fond ou de signal non spécifique.
+
 Les IHC_POS (non traités) permettent de confirmer que le marquage anti-EpCAM fonctionne bien et de voir le niveau normal d’expression avant traitement.
+
 #### 2.1.3 Signification des mesures :
 La valeur dab_area_pct indique le pourcentage de la surface de l’image qui est positive pour EpCAM.
-Pour pouvoir comparer correctement les conditions, il faut utiliser les mêmes paramètres et type de mesure, même déconvolution, même seuil 0-90.
-#### 2.1.4 Comparaison avec Northbridge (seuil 0-75) :
-[Results NORTHBRIDGE THRESHOLD IHC_TRT_03](results/Results%20NORTHBRIDGE%20THRESHOLD%20IHC_TRT_03.csv)
 
-Notre résultat de fiji avec le seuil de Northbridge (11.651%) est proche de leur valeur (11,8809 %)
+Pour pouvoir comparer correctement les conditions,il faut utiliser les mêmes paramètres et type de mesure, même déconvolution, même seuil 0-90, sans binarisation (pour notre cas)
+
+[#### 2.1.4 Comparaison avec Northbridge (seuil 0-75) :](<results/NORTHBRIDGE THRESHOLD IHC_TRT_03.png>)
+
+on a choisi : IHC TRT 03
+
+Notre résultat de fiji avec le seuil de Northbridge (11.651%) est proche de leur valeur (11,8809 %) : [Results NORTHBRIDGE IHC_TRT_03](results/Results%20NORTHBRIDGE%20THRESHOLD%20IHC_TRT_03.csv)
 
 | Analysis | Threshold | DAB% area |
 | --- | --- | --- |
@@ -34,11 +46,11 @@ Notre résultat de fiji avec le seuil de Northbridge (11.651%) est proche de leu
 
 Avec notre seuil initial (0–90), la surface positive était de 15,618 %, contre 11,651 % avec le seuil de 0–75. 
 Cette diminution montre que le choix du seuil influence directement la quantification du marquage DAB : le seuil plus élvé permet de détecter une surface positive plus important et le seuil faible reduit la surface mesurée 
-### 2.2 Immunofluorescence : 
-<img width="288" height="453" alt="Set Measurements MEAN_RED" src="https://github.com/user-attachments/assets/8b50970d-25fc-43ff-9b3f-1690c0632db7" />
 
-On a séparé les canaux et mesuré la moyenne d’intensité (Mean gray value) uniquement sur le canal rouge (signal EpCAM) sur l’image entière.
-#### 2.2.1 Comparaison avec les laboratoires
+### 2.2 Immunofluorescence : 
+On a séparé les canaux ( [split channel](<results/split channel positive.png>) ) et mesuré la moyenne d’intensité ( [Mean gray value](<results/Set Measurements MEAN_RED.png>) ) uniquement sur le canal rouge (signal EpCAM) sur l’image entière. [if_results.csv](<results/if_results.csv>)
+
+#### 2.2.1 Comparaison avec les laboratoires 
 | Condition | nos mesure | Westhaven | Northbridge |
 | --- | --- | --- | --- |
 | IF_NEG | 1.578 | 1.5784 | 0.0000 |
@@ -48,12 +60,13 @@ On a séparé les canaux et mesuré la moyenne d’intensité (Mean gray value) 
 Notre laboratoire et Westhaven : Les résultats sont identiques, puisque les deux laboratoires utilisent la même méthode, sans binarisation. Les mesures sont donc comparables.
 Northbridge : Les résultats sont différents par ce que la binarisation appliquée avec un seuil de 50. Cette méthode elle transforme les pixels en deux valeurs (0 ou 255), ce qui modifie la quantification du signal.
 La méthode sans binarisation permet de conserver les intensités originales du signal EpCAM, tandis que la binarisation permet de sélectionner uniquement les pixels dépassant un certain seuil. Les deux méthodes ne mesurent donc pas exactement la même chose, ce qui explique les différences entre les résultats.
-### 2.3 Comptage vivant/mort
-<img width="254" height="306" alt="Analyze particles" src="https://github.com/user-attachments/assets/75e5f530-a039-4811-becf-ac2732aecdd9" />
 
-On a séparé les canaux de fluorescence (vert = vivant, rouge = mort) et on a enlevé le bleu.
-Ensuite on a fait un seuil sur chaque canal. Comme le fond était blanc, on a inverser l’image binaire, sinon Fiji comptait le fond au lieu des cellules. Puis on a utilisé Analyze Particles pour compter.
-### 2.3.1Limites de la méthode :
+### 2.3 Comptage vivant/mort
+
+On a séparé les canaux de fluorescence (vert = vivant, rouge = mort) et on a enlevé le bleu.[VIAB AFTER](<results/VIAB AFTER.png>) [VIAB BEFORE](<results/VIAB BEFORE.png>)
+Ensuite on a fait un [seuil](<results/Threshold (Green,Red).png>) sur chaque canal. Comme le fond était blanc, on a inverser l’image binaire, sinon Fiji comptait le fond au lieu des cellules. Puis on a utilisé [Analyze particles](<results/Analyze particles.png>) pour compter [la viabilité avant le tratement](<results/VIAB_BEFORE.csv>) et [la viabilité aprés le traitement](<results/VIAB_AFTER.csv>)
+
+### 2.3.1 Limites de la méthode :
 les trop petits bouts de cellules sont parfois comptés comme des objets à part, les cellules qui se touchent sont comptées comme une seule.
 
 ### 2.4 Analyse des données avec Python : 
@@ -122,6 +135,29 @@ Qualité de l’export : Westhaven rapporte 30,68 % pour les images traitées (�
 
 Les valeurs de Northbridge ne sont pas comparables aux autres car le canal rouge a été binarisé (seuil ≥ 50) avant la mesure
 
-## 5. Limitations
-## 6. Reproducibility information
-## 7. File links
+## 5. Limites de l'etude : 
+### 5.1 Limites de l’analyse en fiji :
+Les images et les documents sont pas réelles et sont des stimulations pédagogiques 
+
+Les mesures ont été réalisées en pixels. les calibration standard physiques sont pas disponible
+
+Pour IHC et IF les mesures sont appliqués à l'image entière sans précise des zones d'intéret
+
+Pour le teste de viabilité comme on a déja mentionné certaines cellules proches sont comptées comme un seul objet et les trop petits débris des cellules sont comptées comme plusieurs objets
+
+### 5.2 Limites de l’analyse en Python :
+1.Les comparaisons dépendent des paramètres de mesure utilisés par chaque laboratoire et notamment des seuils IHC, de la binarisation en IF et des critères de comptage cellulaire. 
+
+2.Le petit nombre d’images disponibles limite encore la portée des conclusions. 
+
+3.Les mesures indépendantes de viabilité montrent une évolution différente de celle observée dans les deux laboratoires, ce qui oblige à interpréter les résultats avec prudence.
+
+4.Python permet de traiter, comparer et visualiser les données, mais il ne peut pas à lui seul déterminer l’origine expérimentale des divergences observées.
+
+
+## 6. Information sur la reproductibilité : Pour reproduire l'analyse : 
+1. ouvrir les 9 images dans fiji et appliquer les même paramètres décrits dans la section méthodes : color deconvolution , HDAB, seuil 0 à 90 pour l'IHC, Mean gray Value sur le canal rouge pour l'IF ect)
+2. L'analyse avec Python peut être relancée à partir de notebook
+3. Les logiciels utilisés pour cette analyse sont : Fiji/ImageJ + google colab + git.hub (+ Des videos tutoriels YouTube sur Fiji/ImageJ)
+4. Les outils AI (gemini et google AI) sont utilisés aussi pour le codage de python et la correction des fautes de langue
+5. Tous les choix de mesure et les interprétations sont faits par le groupe
