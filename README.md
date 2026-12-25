@@ -70,16 +70,21 @@ Ensuite on a fait un [seuil](<results/Threshold (Green,Red).png>) sur chaque can
 les trop petits bouts de cellules sont parfois comptés comme des objets à part, les cellules qui se touchent sont comptées comme une seule.
 
 ### 2.4 Analyse des données avec Python : 
-Le notebook analysis_starter.ipynb countien 
-contrôle et nettoyage des données des mesures des laboratoires (`measurements_raw.csv`, 34 lignes)
-Nos mesures indépendantes (`fiji_results.csv`, 16 lignes) ont été examinées avec Python (pandas), les synthèses IHC et viabilité, le tableau d’immunofluorescence et deux figures
+Le notebook [analysis_starter.ipynb](<analysis_starter.ipynb>) countien 
+
+contrôle et nettoyage des données des mesures des laboratoires ([measurements_raw.csv](<measurements_raw.csv>), 34 lignes)
+Nos mesures indépendantes ([fiji_results.csv](<fiji_results.csv>), 16 lignes) ont été examinées avec Python (pandas), les [synthèses IHC](<results/ihc_summary.csv>) et [viabilité](<results/viability_summary.csv>) , [le tableau d’immunofluorescence](<results/if_results.csv>) et deux figures : [comparaison ihc ](<results/figures/ihc_comparison.png>) et [viabilité comparaison](<results/figures/viability_comparison.png>)
+
 ## 3. FAIR evaluation and data quality
 Findable (facile à trouver) : les fichiers et images ont des noms explicites. Aucun identifiant pérenne (DOI) n’a été relevé
+
 Accessible : les données sont fournies dans le dossier et déposées dans notre dépôt Git
+
 Interopérable : le format CSV est ouvert et les colonnes sont structurées
+
 Refusable (réutilisable) : toutes les fichiers d’étude son de forme réutilisation nécessite seulement la préciser la source et les conditions de mesure
 
-### 3.1 Problèmes identifiés dans measurements_raw.csv
+### 3.1 Problèmes identifiés dans [measurements_raw.csv](<measurements_raw.csv>)
 
 | Problème | Ligne concernée | Décision |
 |---|---|---|
@@ -115,6 +120,7 @@ La tendance est la même dans les trois séries par ailleurs les intensités de 
 
 ### 4.3 Viability
 Viabilité (%) = vivantes / (vivantes + mortes) × 100
+
 | Équipe | Before | After |
 |---|---|---|
 | Independent | 59,5 % (119/200) | 64,3 % (81/126) |
@@ -157,7 +163,7 @@ Pour le teste de viabilité comme on a déja mentionné certaines cellules proch
 
 ## 6. Information sur la reproductibilité : Pour reproduire l'analyse : 
 1. ouvrir les 9 images dans fiji et appliquer les même paramètres décrits dans la section méthodes : color deconvolution , HDAB, seuil 0 à 90 pour l'IHC, Mean gray Value sur le canal rouge pour l'IF ect)
-2. L'analyse avec Python peut être relancée à partir de notebook
+2. L'analyse avec Python peut être relancée à partir de notebook [analysis_starter.ipynb](<analysis_starter.ipynb>)
 3. Les logiciels utilisés pour cette analyse sont : Fiji/ImageJ + google colab + git.hub (+ Des videos tutoriels YouTube sur Fiji/ImageJ)
 4. Les outils AI (gemini et google AI) sont utilisés aussi pour le codage de python et la correction des fautes de langue
 5. Tous les choix de mesure et les interprétations sont faits par le groupe
