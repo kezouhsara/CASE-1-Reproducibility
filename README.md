@@ -2,9 +2,9 @@
 ## Répartition des tâches du projet
 | Partie / Tâches | Matricule |
 |---|---|
-| Étude par logiciel Fiji  ; les analyses et interprétation des résultats Fiji (logiciel + rapport) ; chargement du projet sur GitHub | 23233166460 |
-| Étude des résultats par Python ; interprétation des résultats Python (rapport) | 23233171669 |
-| Limites de l'étude — partie Fiji (rapport) | 23233162021 |
+| Étude par logiciel Fiji  ; les analyses et interprétation des résultats Fiji (logiciel + rapport) ; chargement du projet sur GitHub | 232331664602 |
+| Étude des résultats par Python ; interprétation des résultats Python (rapport) | 232331716619 |
+| Limites de l'étude — partie Fiji (rapport) | 232331620210 |
 | Introduction, objectifs et limites de l'étude — partie Python (rapport) | 232331527610 |
 ## 1. Introduction : 
 Le Groupe 2 s'occupe du CASE 1 : « La crise de la reproductibilité » 
