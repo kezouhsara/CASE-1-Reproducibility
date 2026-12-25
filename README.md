@@ -2,9 +2,9 @@
 ## Répartition des tâches du projet
 | Partie / Tâches | Matricule |
 |---|---|
-| Étude par logiciel Fiji  ; les analyses et interprétation des résultats Fiji (logiciel + rapport) ; chargement du projet sur GitHub | 23233166460 |
-| Étude des résultats par Python ; interprétation des résultats Python (rapport) | 23233171669 |
-| Limites de l'étude — partie Fiji (rapport) | 23233162021 |
+| Étude par logiciel Fiji  ; les analyses et interprétation des résultats Fiji (logiciel + rapport) ; chargement du projet sur GitHub | 232331664602 |
+| Étude des résultats par Python ; interprétation des résultats Python (rapport) | 232331716619 |
+| Limites de l'étude — partie Fiji (rapport) | 232331620210 |
 | Introduction, objectifs et limites de l'étude — partie Python (rapport) | 232331527610 |
 ## 1. Introduction : 
 Le Groupe 2 s'occupe du CASE 1 : « La crise de la reproductibilité » 
@@ -58,7 +58,9 @@ On a séparé les canaux ( [split channel](<results/split channel positive.png>)
 | IF_TRT | 28.813 | 28.8132 | 42.1931 |
 
 Notre laboratoire et Westhaven : Les résultats sont identiques, puisque les deux laboratoires utilisent la même méthode, sans binarisation. Les mesures sont donc comparables.
+
 Northbridge : Les résultats sont différents par ce que la binarisation appliquée avec un seuil de 50. Cette méthode elle transforme les pixels en deux valeurs (0 ou 255), ce qui modifie la quantification du signal.
+
 La méthode sans binarisation permet de conserver les intensités originales du signal EpCAM, tandis que la binarisation permet de sélectionner uniquement les pixels dépassant un certain seuil. Les deux méthodes ne mesurent donc pas exactement la même chose, ce qui explique les différences entre les résultats.
 
 ### 2.3 Comptage vivant/mort
@@ -99,8 +101,8 @@ Fichiers : [données nettoyées](results/measurements_clean.csv), [données comp
 ### 3.2 Les conséquences de cette étape 
 La valeur de 140 % modifié la conclusion : la moyenne « Treated » de Westhaven serait de 65,87 % supérieure au contrôle positif (55,51 %). Après le nettoyage elle est de 28,80 %, mais repose sur deux images seulement
 
-## 4. Results and comparison
-### 4.1 IHC
+## 4. Results and comparison 
+### 4.1 [IHC](<results/ihc_summary.csv>)
 | Équipe | Positive | Treated | Variation |
 |---|---|---|---|
 | Independent | 44,06 % (n=3) | 13,17 % (n=3) | −70 % |
@@ -109,7 +111,7 @@ La valeur de 140 % modifié la conclusion : la moyenne « Treated » de Westhave
 
 Le marquage diminue après traitement dans les trois séries mais le pourcentage de la diminution varie entre les groupes
 
-### 4.2 Immunofluorescence
+### 4.2 [Immunofluorescence](<results/if_results.csv>)
 | Équipe | Negative | Positive | Treated | Variation |
 |---|---|---|---|---|
 | Independent | 1,58 | 64,05 | 28,81 | −55 % |
@@ -118,7 +120,7 @@ Le marquage diminue après traitement dans les trois séries mais le pourcentage
 
 La tendance est la même dans les trois séries par ailleurs les intensités de Northbridge sont plus élevées donc on ne peut pas comparer les valeurs directement 
 
-### 4.3 Viability
+### 4.3 [Viability](<results/viability_summary.csv>)
 Viabilité (%) = vivantes / (vivantes + mortes) × 100
 
 | Équipe | Before | After |
