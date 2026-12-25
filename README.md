@@ -118,7 +118,7 @@ Le marquage diminue après traitement dans les trois séries mais le pourcentage
 
 La tendance est la même dans les trois séries par ailleurs les intensités de Northbridge sont plus élevées donc on ne peut pas comparer les valeurs directement 
 
-### 4.3 Viability
+### 4.3 [Viability](<results/viability_summary.csv>)
 Viabilité (%) = vivantes / (vivantes + mortes) × 100
 
 | Équipe | Before | After |
